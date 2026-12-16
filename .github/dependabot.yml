@@ -1,10 +1,12 @@
-# Keeps pinned actions current. Pins stay SHAs; Dependabot moves them.
+# Monthly, one pull request per repository for all ecosystems (keeps Actions minutes and noise low).
 version: 2
-updates:
-  - package-ecosystem: github-actions
-    directory: /
+multi-ecosystem-groups:
+  all-dependencies:
     schedule:
-      interval: weekly
-    groups:
-      actions:
-        patterns: ["*"]
+      interval: monthly
+updates:
+- package-ecosystem: github-actions
+  directory: /
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
